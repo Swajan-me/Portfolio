@@ -47,7 +47,9 @@ const observer = new IntersectionObserver((entries) => {
             entry.target.classList.add('visible');
         }
     });
-}, { threshold: 0.1 });
+}, { threshold: 0 });
+
+document.querySelectorAll('.pillar-card').forEach((el, i) => el.style.setProperty('--i', i));
 
 document.querySelectorAll('.fade').forEach(el => observer.observe(el));
 
@@ -64,7 +66,7 @@ const profileObserver = new IntersectionObserver((entries) => {
             profileCard.classList.remove('visible');
         }
     });
-}, { threshold: 0.1 });
+}, { rootMargin: '-50% 0px 0px 0px' });
 
 profileObserver.observe(homeSection);
 
@@ -73,20 +75,39 @@ const introName = document.getElementById('introName');
 const nameIntro = document.getElementById('nameIntro');
 
 // split name into letters and animate each
-name.split('').forEach((letter, i) => {
+[...name].forEach((letter, i) => {
     const span = document.createElement('span');
     span.classList.add('intro-letter');
-    span.textContent = letter;
-    span.style.animationDelay = `${i * 0.2}s`; // stagger each letter
+    span.textContent = letter === ' ' ? '\u00a0' : letter; // a plain space collapses in flex
+    span.style.animationDelay = `${i * 0.08}s`;
     introName.appendChild(span);
 });
 
-// after all letters appear, fade the overlay out
-const totalDuration = name.length * 150 + 1200; // stagger + hold time
-setTimeout(() => {
+let introDone = false;
+function endIntro() {
+    if (introDone) return;
+    introDone = true;
     nameIntro.classList.add('hide');
+    setTimeout(() => nameIntro.remove(), 600);
+}
 
-    setTimeout(() => {
-        nameIntro.remove();
-    }, 1000);
-}, totalDuration);
+// play once per tab, skip on click or for reduced motion
+let seen = false;
+try { seen = sessionStorage.getItem('introSeen'); sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+if (seen || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    nameIntro.remove();
+} else {
+    nameIntro.addEventListener('click', endIntro);
+    setTimeout(endIntro, name.length * 80 + 900);
+}
+
+// highlight the nav link for the section on screen
+const links = document.querySelectorAll('.navBar ul a');
+const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const target = entry.target.id === 'home' ? '' : '#' + entry.target.id;
+        links.forEach(a => a.classList.toggle('active', a.hash === target));
+    });
+}, { rootMargin: '-50% 0px -50% 0px' });
+document.querySelectorAll('main > section').forEach(el => navObserver.observe(el));

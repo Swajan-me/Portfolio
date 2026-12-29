@@ -39,6 +39,7 @@ html::-webkit-scrollbar { display: none; }
 html {
     scroll-behavior: smooth;
     scroll-snap-type: y mandatory;
+    scroll-padding-top: 5rem;
     overflow-y: scroll;
     height: 100%;
     -ms-overflow-style: none;
@@ -56,7 +57,7 @@ html {
     align-items: center;
     justify-content: center;
     z-index: 9999;
-    transition: opacity 3s ease;
+    transition: opacity 0.6s ease;
 }
 
 .name-intro.hide {
@@ -66,7 +67,8 @@ html {
 
 .intro-name {
     font-family: 'WyndhamGothic', sans-serif;
-    font-size: 15rem;
+    font-size: clamp(2.5rem, 11vw, 11rem);
+    white-space: nowrap;
     color: #ffffff;
     display: flex;
     gap: 0.05em;
@@ -91,7 +93,7 @@ html {
 ================================ */
 section {
     scroll-snap-align: start;
-    height: 100vh;
+    min-height: 100vh;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -122,7 +124,7 @@ section {
     max-width: 1400px;
     margin: 0 auto;
     gap: 3rem;
-    padding: 5rem 2rem 0 2rem;
+    padding: 0 2rem;
 }
 
 /* ================================
@@ -130,7 +132,7 @@ section {
 ================================ */
 .profile-card {
     position: fixed;
-    top: 15rem;
+    top: 7rem;
     width: 260px;
     height: auto;
     background: #aa844f;
@@ -346,7 +348,7 @@ section {
 
 #contact-section {
     scroll-snap-align: start;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -456,9 +458,7 @@ section {
         padding: 2rem 1.5rem;
     }
 
-    .intro-name {
-        font-size: 5rem;  
-    }
+    
 }
 
 /* Phone */
@@ -528,11 +528,26 @@ section {
         line-height: 1.7;
     }
 
-    .intro-name {
-        font-size: 3.5rem;
-    }
+    
 
     .intro-letter {
         transform: translate(-20px, 20px); 
     }
 }
+/* ===== Motion ===== */
+.fade.visible .pillar-card, .projectItem.enter { animation: rise 0.5s ease backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.fade:not(.visible) .pillar-card { opacity: 0; }
+.pillar-card .about-icon { transition: transform 0.25s ease; }
+.pillar-card:hover .about-icon { transform: scale(1.12) rotate(-4deg); }
+.socials a, .socials-cv a { display: inline-block; transition: transform 0.2s ease; }
+.socials a:hover, .socials-cv a:hover { transform: translateY(-4px); }
+#role { min-height: 1.5em; }
+.cv-link { margin-top: 1.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .fade, .fade:not(.visible) .pillar-card, .intro-letter { opacity: 1; transform: none; }
+}
+
