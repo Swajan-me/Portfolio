@@ -1,5 +1,5 @@
 body {
-  background-color: #dfd4c5;
+  background-color: #DFCCB9;
   color: #173021;
   margin: 0;
   padding: 0;
@@ -24,7 +24,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem 2.5rem;
-  background-color: #dbcdba;
+  background-color: #ddc8b2;
   z-index: 1000;
 }
 
