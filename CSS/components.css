@@ -1,6 +1,6 @@
 body {
-  background-color: #b69567;
-  color: #fffff4;
+  background-color: #dfd4c5;
+  color: #173021;
   margin: 0;
   padding: 0;
   font-family: "DT Nightingale","DT Nightingale Placeholder",serif;
@@ -24,7 +24,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem 2.5rem;
-  background-color: #aa844f;
+  background-color: #dbcdba;
   z-index: 1000;
 }
 
@@ -63,13 +63,13 @@ body {
   background: #aa762e;
   transform: translateY(-2px);
 }
-
+/* 
 footer {
   padding: 0.75rem;
   text-align: center;
   background-color: #aa844f;
   width: 100%;
-}
+} */
 .navBar ul li a { position: relative; }
 .navBar ul li a:hover { text-decoration: none; }
 .navBar ul li a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: currentColor; transform: scaleX(0); transition: transform 0.25s ease; }

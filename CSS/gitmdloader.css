@@ -12,7 +12,7 @@
     border: 1px solid rgba(255,255,255,0.15);
     border-radius: 10px;
     padding: 1.25rem;   /* reduced from 64px */
-    background: #aa8a5c;
+    background: #d8c5a9;
     cursor: pointer;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -48,7 +48,7 @@
 }
 
 .md-popup-content {
-    background: #1e1e1e;
+    background: #b3a596;
     max-width: 700px;
     width: 90%;
     max-height: 80vh;
